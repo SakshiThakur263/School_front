@@ -152,8 +152,8 @@ const AdminDashboard = () => {
   // Login view if not authenticated
   if (!token) {
     return (
-      <div className="animate-fade-in" style={{ padding: '80px 0', display: 'flex', justifyContent: 'center' }}>
-        <div style={{ background: 'white', padding: '40px', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-xl)', width: '100%', maxWidth: '420px', textAlign: 'center' }}>
+      <div className="animate-fade-in" style={{ padding: '80px 0', display: 'flex', justifyContent: 'center', paddingLeft: '16px', paddingRight: '16px' }}>
+        <div className="admin-login-card" style={{ background: 'white', padding: '40px', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-xl)', width: '100%', maxWidth: '420px', textAlign: 'center' }}>
           <div style={{ width: '60px', height: '60px', borderRadius: '50%', backgroundColor: 'var(--primary-light)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'white', margin: '0 auto 20px auto' }}>
             <Lock size={28} />
           </div>
@@ -203,21 +203,47 @@ const AdminDashboard = () => {
 
   return (
     <div className="animate-fade-in" style={{ minHeight: '80vh' }}>
-      <section className="section" style={{ backgroundColor: 'white', borderBottom: '1px solid var(--neutral-200)', padding: '30px 0' }}>
-        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <section style={{ backgroundColor: 'white', borderBottom: '1px solid var(--neutral-200)', padding: '20px 0' }}>
+        <div className="container" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
           <div>
-            <h2 style={{ fontSize: '28px' }}>Admin Control Center</h2>
-            <p style={{ color: 'var(--neutral-700)', fontSize: '14px' }}>Welcome back, administrator</p>
+            <h2 style={{ fontSize: '24px' }}>Admin Control Center</h2>
+            <p style={{ color: 'var(--neutral-700)', fontSize: '13px' }}>Welcome back, administrator</p>
           </div>
-          <button className="btn btn-outline" onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+          <button className="btn btn-outline" onClick={handleLogout} style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '14px' }}>
             <LogOut size={16} /> Logout
           </button>
         </div>
       </section>
 
-      <div className="container" style={{ margin: '40px auto', display: 'grid', gridTemplateColumns: '240px 1fr', gap: '30px' }}>
-        {/* Sidebar Tabs */}
-        <div>
+      <div className="container" style={{ margin: '30px auto' }}>
+        {/* Mobile Tab Bar */}
+        <div className="admin-tabs-mobile" style={{ marginBottom: '16px' }}>
+          <button
+            onClick={() => setActiveTab('enquiries')}
+            className="btn"
+            style={{ background: activeTab === 'enquiries' ? 'var(--primary)' : '#e2e8f0', color: activeTab === 'enquiries' ? 'white' : 'var(--neutral-800)' }}
+          >
+            <FileText size={15} /> Enquiries ({enquiries.length})
+          </button>
+          <button
+            onClick={() => setActiveTab('announcements')}
+            className="btn"
+            style={{ background: activeTab === 'announcements' ? 'var(--primary)' : '#e2e8f0', color: activeTab === 'announcements' ? 'white' : 'var(--neutral-800)' }}
+          >
+            <Bell size={15} /> Announcements
+          </button>
+          <button
+            onClick={() => setActiveTab('gallery')}
+            className="btn"
+            style={{ background: activeTab === 'gallery' ? 'var(--primary)' : '#e2e8f0', color: activeTab === 'gallery' ? 'white' : 'var(--neutral-800)' }}
+          >
+            <Image size={15} /> Gallery
+          </button>
+        </div>
+
+        <div className="admin-layout">
+        {/* Sidebar Tabs (Desktop) */}
+        <div className="admin-sidebar">
           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
             <li>
               <button 
@@ -250,7 +276,7 @@ const AdminDashboard = () => {
         </div>
 
         {/* Dynamic Tab Body */}
-        <div style={{ background: 'white', padding: '30px', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)' }}>
+        <div style={{ background: 'white', padding: '24px', borderRadius: 'var(--radius-lg)', boxShadow: 'var(--shadow-md)', overflowX: 'hidden' }}>
           {actionMessage && (
             <div style={{ padding: '10px 16px', background: 'var(--secondary)', color: 'white', borderRadius: 'var(--radius-sm)', marginBottom: '20px', fontWeight: 'bold' }}>
               {actionMessage}
@@ -259,19 +285,19 @@ const AdminDashboard = () => {
 
           {activeTab === 'enquiries' && (
             <div>
-              <h3 style={{ marginBottom: '20px' }}>Admission & Contact Enquiries</h3>
+              <h3 style={{ marginBottom: '20px', fontSize: '20px' }}>Admission & Contact Enquiries</h3>
               {enquiries.length === 0 ? (
                 <p style={{ color: 'var(--neutral-700)' }}>No enquiries submitted yet.</p>
               ) : (
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                   {enquiries.map((enq) => (
                     <div key={enq._id} style={{ border: '1px solid var(--neutral-200)', borderRadius: 'var(--radius-md)', padding: '16px' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px', gap: '8px', flexWrap: 'wrap' }}>
                         <h4 style={{ color: 'var(--primary-dark)' }}>{enq.name}</h4>
-                        <span style={{ fontSize: '12px', color: 'var(--neutral-700)' }}>{new Date(enq.date).toLocaleString()}</span>
+                        <span style={{ fontSize: '11px', color: 'var(--neutral-700)' }}>{new Date(enq.date).toLocaleString()}</span>
                       </div>
-                      <p style={{ fontSize: '14px', marginBottom: '8px' }}>
-                        <b>Email:</b> {enq.email} | <b>Phone:</b> {enq.phone}
+                      <p style={{ fontSize: '13px', marginBottom: '8px', wordBreak: 'break-word' }}>
+                        <b>Email:</b> {enq.email}<br/><b>Phone:</b> {enq.phone}
                       </p>
                       <p style={{ fontSize: '14px', background: 'var(--neutral-100)', padding: '10px', borderRadius: 'var(--radius-sm)' }}>
                         {enq.message}
@@ -412,6 +438,7 @@ const AdminDashboard = () => {
             </div>
           )}
         </div>
+        </div>{/* end admin-layout */}
       </div>
     </div>
   );
